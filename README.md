@@ -1,4 +1,4 @@
-# PTDF OSS Digital Operations Hub — SharePoint Demo
+# OSS Digital Operations Hub — SharePoint Demo
 
 A clickable prototype of the OSS Digital Operations Hub, a SharePoint intranet site for managing PTDF overseas scholars, plus the scholars' self-service portal.
 
