@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholar Self-Service Portal</title>
+<script src="assets/dc-lite.js" defer></script>
+</head>
+<body>
+<noscript>This demo needs JavaScript turned on.</noscript>
+<script type="text/x-dc-template">
+<helmet>
+<style>
+body{margin:0;background:#F5F7F7}
+a{color:#03787C}a:hover{color:#025B5E}
+button,select,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #201F1E; background: #F5F7F7">
+
+<header style="background: #03787C; color: #FFFFFF">
+<div style="max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+<div style="width: 36px; height: 36px; border-radius: 6px; background: #FFFFFF; color: #03787C; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">OSS</div>
+<div style="font-size: 18px; font-weight: 600; flex: 1 1 auto">Scholar Self-Service Portal</div>
+<span style="background: #FFF4CE; color: #8A5A00; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px">DEMO · sample data</span>
+<span style="font-size: 14px">Aisha Bello · PTDF ID 23PHD0377</span>
+<a href="index.html" style="color: #FFFFFF; font-size: 14px; text-decoration: underline">Back to Staff Hub</a>
+</div>
+</header>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 24px; box-sizing: border-box">
+<h1 style="margin: 0; font-size: 26px; font-weight: 600">Welcome back, Aisha</h1>
+<p style="margin: 6px 0 0; color: #605E5C; font-size: 15px">You can see only your own record. Your case officer is notified as soon as you respond to a case.</p>
+
+<div style="display: flex; align-items: center; gap: 12px; background: #FDE7E9; border: 1px solid #F1BBBC; border-radius: 6px; padding: 12px 16px; margin-top: 18px; font-size: 14px; flex-wrap: wrap">
+<strong style="color: #A4262C">Your Jan–Jun 2027 allowance (£7,935) is on hold.</strong>
+<span style="flex: 1 1 280px">{{bannerText}}</span>
+<a href="#cases" style="background: #A4262C; color: #FFFFFF; border-radius: 4px; padding: 8px 14px; font-weight: 600; text-decoration: none">See what's needed</a>
+</div>
+
+<div style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; align-items: flex-start">
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section id="cases" style="background: #FFFFFF; border: 1px solid #E1E5E5; border-radius: 8px; padding: 20px">
+<h2 style="margin: 0 0 4px; font-size: 17px; font-weight: 600">My cases</h2>
+<p style="margin: 0 0 14px; font-size: 13px; color: #605E5C">These are what is holding your payments. Close them faster by responding here instead of by email.</p>
+
+<div style="border: 2px solid #A4262C; border-radius: 8px; padding: 16px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<strong style="font-size: 15px">CS-0423 · Visa document could not be verified</strong>
+<span style="{{visaPill}}">{{visaStatus}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px 16px; margin-top: 10px; font-size: 13px">
+<div><div style="color: #605E5C">Holding</div><strong>Jan–Jun 2027 allowance</strong></div>
+<div><div style="color: #605E5C">Respond by</div><strong>2 Dec 2026</strong></div>
+<div><div style="color: #605E5C">Case officer</div><strong>K. Danjuma · oss_phd@</strong></div>
+</div>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{thread}}" as="m" hint-placeholder-count="2">
+<div style="{{m.box}}">
+<div style="font-size: 12px; color: #605E5C; margin-bottom: 4px">{{m.who}} · {{m.when}}</div>
+<div style="font-size: 14px; white-space: pre-line">{{m.text}}</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{canReply}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">Your response
+<textarea value="{{reply}}" onChange="{{setReply}}" rows="3" style="border: 1px solid #C8C6C4; border-radius: 4px; padding: 8px 10px; font-size: 14px; font-weight: 400; resize: vertical"></textarea>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">Attach document
+<input type="file" style="font-size: 14px; font-weight: 400">
+</label>
+<button onClick="{{send}}" style="align-self: flex-start; background: #03787C; color: #FFFFFF; border: 0; border-radius: 4px; height: 44px; padding: 0 18px; font-size: 14px; font-weight: 600; cursor: pointer">Send response to case officer</button>
+</div>
+</sc-if>
+</div>
+
+<div style="border: 1px solid #E1E5E5; border-radius: 8px; padding: 16px; margin-top: 14px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<strong style="font-size: 15px">CS-0418 · Marital name change</strong>
+<span style="background: #DEECF9; color: #005A9E; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px">With Finance &amp; Accounts</span>
+</div>
+<div style="font-size: 13px; margin-top: 6px"><span style="color: #605E5C">Holding:</span> <strong>Jan–Jun 2027 allowance</strong> · <span style="color: #605E5C">Nothing needed from you.</span> F&amp;A is confirming your bank account in your new name.</div>
+<ol style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<li style="display: flex; flex-direction: column; gap: 6px">
+<div style="{{s.bar}}"></div>
+<div style="font-size: 13px; font-weight: 600">{{s.label}}</div>
+<div style="font-size: 12px; color: #605E5C">{{s.when}}</div>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E1E5E5; border-radius: 8px; padding: 20px">
+<h2 style="margin: 0 0 12px; font-size: 17px; font-weight: 600">My payments</h2>
+<sc-for list="{{payments}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #F0F2F2; flex-wrap: wrap">
+<div style="flex: 1 1 220px">
+<div style="font-size: 14px; font-weight: 600">{{p.what}}</div>
+<div style="font-size: 13px; color: #605E5C">{{p.detail}}</div>
+</div>
+<div style="font-size: 14px; width: 90px">{{p.amount}}</div>
+<span style="{{p.pill}}">{{p.status}}</span>
+</div>
+</sc-for>
+</section>
+</div>
+
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section style="background: #FFFFFF; border: 1px solid #E1E5E5; border-radius: 8px; padding: 20px">
+<h2 style="margin: 0 0 12px; font-size: 17px; font-weight: 600">My programme</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 14px">
+<dt style="color: #605E5C">Programme</dt><dd style="margin: 0">PhD Process Safety</dd>
+<dt style="color: #605E5C">University</dt><dd style="margin: 0">University of Leeds</dd>
+<dt style="color: #605E5C">Scholarship ends</dt><dd style="margin: 0">30 Sep 2027</dd>
+<dt style="color: #605E5C">Allowance</dt><dd style="margin: 0">Paid twice a year, 6 months at a time</dd>
+<dt style="color: #605E5C">Your desk</dt><dd style="margin: 0">oss_phd@ptdf.gov.ng</dd>
+<dt style="color: #605E5C">Bank account</dt><dd style="margin: 0">•••• 4471</dd>
+</dl>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E1E5E5; border-radius: 8px; padding: 20px">
+<h2 style="margin: 0 0 4px; font-size: 17px; font-weight: 600">Emails from the Fund</h2>
+<p style="margin: 0 0 10px; font-size: 13px; color: #605E5C">Sent automatically from oss_phd@ and kept in your scholar file.</p>
+<sc-for list="{{emails}}" as="e" hint-placeholder-count="4">
+<div style="padding: 8px 0; border-bottom: 1px solid #F0F2F2; font-size: 13px">
+<strong>{{e.subject}}</strong>
+<div style="color: #605E5C">{{e.meta}}</div>
+</div>
+</sc-for>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E1E5E5; border-radius: 8px; padding: 20px">
+<h2 style="margin: 0 0 8px; font-size: 17px; font-weight: 600">Something else?</h2>
+<p style="margin: 0 0 12px; font-size: 14px; color: #605E5C">Open a request and track every reply here.</p>
+<button style="background: #FFFFFF; color: #03787C; border: 1px solid #03787C; border-radius: 4px; height: 44px; width: 100%; font-size: 14px; font-weight: 600">Open a new request</button>
+</section>
+</div>
+
+</div>
+</main>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { replied: false, reply: 'I have attached a clear scan of both sides of my BRP, valid to 31 Jan 2028.' }; }
+  renderVals() {
+    const P = { green: 'background:#DFF6DD;color:#107C10', amber: 'background:#FFF4CE;color:#8A5A00', blue: 'background:#DEECF9;color:#005A9E', red: 'background:#FDE7E9;color:#A4262C' };
+    const pill = (k) => P[k] + ';font-size:12px;font-weight:600;padding:3px 10px;border-radius:12px;white-space:nowrap';
+    const r = this.state.replied;
+    const officer = 'background:#F3F9F9;border-radius:6px;padding:10px 12px';
+    const mine = 'background:#FFFFFF;border:1px solid #C8E3E4;border-radius:6px;padding:10px 12px;margin-left:32px';
+    const thread = [
+      { who: 'K. Danjuma, OSS PhD Desk', when: '21 Nov 2026, 11:05 · also emailed from oss_phd@', text: 'The visa page you uploaded on 15 Nov is unreadable. Please upload a clear colour scan of both sides of your BRP. Your Jan–Jun 2027 allowance is on hold until this is resolved.', box: officer }
+    ];
+    if (r) thread.push({ who: 'You', when: 'Just now · 1 attachment (BRP_scan.pdf)', text: this.state.reply, box: mine });
+    const payments = [
+      ['Allowance · Jan–Jun 2027 (6 months)', 'PhD-Biannual-Batch-10 · held by CS-0423 and CS-0418', '£7,935', 'On hold', 'red'],
+      ['Tuition 2026/27', 'University of Leeds · INV-2577', '£13,750', 'With Internal Audit', 'blue'],
+      ['Allowance · Jul–Dec 2026 (6 months)', 'PhD-Biannual-Batch-10 · paid 3 Jul 2026 · Mandate OSS/MND/2026/07/0260', '£7,935', 'Paid', 'green'],
+      ['Allowance · Jan–Jun 2026 (6 months)', 'PhD-Biannual-Batch-10 · paid 6 Jan 2026 · Mandate OSS/MND/2026/01/0060', '£7,935', 'Paid', 'green']
+    ].map(([what, detail, amount, status, k]) => ({ what, detail, amount, status, pill: pill(k) }));
+    const steps = [['Submitted', '18 Nov', true], ['OSS verified', '20 Nov', true], ['F&A bank update', 'In progress', false], ['Closed', '—', false]]
+      .map(([label, when, done], i) => ({ label, when, bar: 'height:6px;border-radius:3px;background:' + (done ? '#03787C' : (i === 2 ? '#8CC7C9' : '#E1E5E5')) }));
+    const emails = [
+      ['Your Jan–Jun 2027 allowance is being processed', '24 Nov 2026 · allowance batch'],
+      ['Action needed: your visa document could not be verified (CS-0423)', '21 Nov 2026 · case opened'],
+      ['Your change-of-name request has been opened (CS-0418)', '18 Nov 2026 · case opened'],
+      ['Your tuition invoice INV-2577 has been received', '6 Nov 2026 · tuition']
+    ].map(([subject, meta]) => ({ subject, meta }));
+    return {
+      thread, payments, steps, emails, reply: this.state.reply, canReply: !r,
+      visaStatus: r ? 'Response sent · OSS reviewing' : 'Action needed from you',
+      visaPill: pill(r ? 'blue' : 'red'),
+      bannerText: r ? 'Thanks. Your visa response is with the case officer, and CS-0418 is with F&A. Payment is released automatically when both close.' : 'Case CS-0423 needs your response by 2 Dec 2026. Case CS-0418 is with F&A and needs nothing from you.',
+      setReply: (e) => this.setState({ reply: e.target.value }),
+      send: () => this.setState({ replied: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

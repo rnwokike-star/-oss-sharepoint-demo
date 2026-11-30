@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSS Digital Operations Hub</title>
+<script src="assets/dc-lite.js" defer></script>
+</head>
+<body>
+<noscript>This demo needs JavaScript turned on.</noscript>
+<script type="text/x-dc-template">
+<helmet>
+<style>
+body{margin:0;background:#FAF9F8}
+a{color:#03787C}a:hover{color:#025B5E}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:#605E5C;padding:10px 12px;border-bottom:1px solid #EDEBE9;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #F3F2F1;color:#201F1E;white-space:nowrap}
+tr:hover td{background:#F8F8F8}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #201F1E; background: #FAF9F8">
+
+<div style="height: 48px; background: #1B1A19; color: #FFFFFF; display: flex; align-items: center; gap: 14px; padding: 0 16px">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="#FFFFFF"><rect x="1" y="1" width="4" height="4"/><rect x="7" y="1" width="4" height="4"/><rect x="13" y="1" width="4" height="4"/><rect x="1" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="1" y="13" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><rect x="13" y="13" width="4" height="4"/></svg>
+<span style="font-weight: 600; font-size: 15px">PTDF Intranet</span>
+<div style="flex: 1 1 auto; max-width: 460px; margin: 0 auto; background: #FFFFFF; border-radius: 4px; height: 32px; display: flex; align-items: center; padding: 0 12px; color: #605E5C; font-size: 14px">Search this site</div>
+<span style="background: #FFF4CE; color: #8A5A00; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px">DEMO · sample data</span>
+<span style="width: 32px; height: 32px; border-radius: 50%; background: #03787C; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">AO</span>
+</div>
+
+<div style="background: #FFFFFF; border-bottom: 1px solid #EDEBE9">
+<div style="max-width: 1360px; margin: 0 auto; padding: 20px 32px 0">
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<div style="width: 56px; height: 56px; border-radius: 8px; background: #03787C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px">OSS</div>
+<div style="flex: 1 1 300px">
+<div style="font-size: 24px; font-weight: 600">OSS Digital Operations Hub</div>
+<div style="font-size: 13px; color: #605E5C">Overseas Scholarship Scheme · OSS, Internal Audit and Finance &amp; Accounts</div>
+</div>
+<div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap">
+<span style="font-size: 13px; color: #605E5C">Viewing as</span>
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="3">
+<button onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button>
+</sc-for>
+</div>
+</div>
+<nav style="display: flex; gap: 4px; margin-top: 16px; flex-wrap: wrap" aria-label="Site navigation">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<button onClick="{{n.pick}}" style="{{n.style}}">{{n.label}}</button>
+</sc-for>
+</nav>
+</div>
+</div>
+
+<div style="max-width: 1360px; margin: 0 auto; padding: 24px 32px 48px; box-sizing: border-box">
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 12px; background: #FDE7E9; border: 1px solid #F1BBBC; color: #A4262C; border-radius: 6px; padding: 12px 16px; font-size: 14px; flex-wrap: wrap">
+<strong>4 scholarships end within 60 days.</strong>
+<span style="color: #201F1E; flex: 1 1 300px">Allowances are paid six months at a time. These scholars will be excluded from, or pro-rated in, their Jan–Jun 2027 batches unless an extension is approved.</span>
+<button onClick="{{goRegister}}" style="background: #A4262C; color: #FFFFFF; border: 0; border-radius: 4px; padding: 8px 14px; font-size: 14px; font-weight: 600; cursor: pointer">Review scholars</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px">
+<div style="font-size: 13px; color: #605E5C">{{k.label}}</div>
+<div style="font-size: 32px; font-weight: 600; margin-top: 4px">{{k.value}}</div>
+<div style="font-size: 13px; color: #605E5C; margin-top: 2px">{{k.note}}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; align-items: flex-start">
+<section style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">Scholarships ending soon</h2>
+<span style="font-size: 13px; color: #605E5C">Alerts at 90, 60 and 30 days</span>
+</div>
+<div style="overflow-x: auto; margin-top: 10px">
+<table>
+<thead><tr><th>Scholar</th><th>Programme</th><th>End date</th><th>Days left</th><th>Jan–Jun 2027 allowance</th></tr></thead>
+<tbody>
+<sc-for list="{{expiring}}" as="e" hint-placeholder-count="4">
+<tr><td style="font-weight: 600">{{e.name}}</td><td>{{e.prog}}</td><td>{{e.end}}</td><td><span style="{{e.pill}}">{{e.days}} days</span></td><td>{{e.next}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<section style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">My approvals · {{roleName}}</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="3">
+<div style="border: 1px solid #EDEBE9; border-radius: 6px; padding: 12px; display: flex; gap: 12px; align-items: center">
+<div style="flex: 1 1 auto; min-width: 0">
+<div style="font-size: 14px; font-weight: 600">{{t.title}}</div>
+<div style="font-size: 13px; color: #605E5C; margin-top: 2px">{{t.meta}}</div>
+</div>
+<sc-if value="{{t.done}}" hint-placeholder-val="{{ false }}">
+<span style="background: #DFF6DD; color: #107C10; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 12px">Approved</span>
+</sc-if>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{t.approve}}" style="background: #03787C; color: #FFFFFF; border: 0; border-radius: 4px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 36px">Approve</button>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<a href="scholar-portal.html" style="display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 600">Preview the Scholar Portal →</a>
+</section>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 12px; margin-top: 32px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 20px; font-weight: 600">Scholar insights</h2>
+<span style="font-size: 13px; color: #605E5C">Built from the PTDF Scholar Details export, 26 Nov 2026 · 3,588 records · in study = course start passed and course end still ahead</span>
+</div>
+<div style="display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; align-items: center">
+<div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="font-size: 13px; color: #605E5C">Show</span><sc-for list="{{popFilters}}" as="r" hint-placeholder-count="3"><button onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button></sc-for></div>
+<div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><span style="font-size: 13px; color: #605E5C">Programme</span><sc-for list="{{levelFilters}}" as="r" hint-placeholder-count="3"><button onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button></sc-for></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px">
+<sc-for list="{{stats}}" as="k" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 14px 16px">
+<div style="font-size: 12.5px; color: #605E5C">{{k.label}}</div>
+<div style="font-size: 24px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums">{{k.value}}</div>
+<div style="font-size: 12px; color: #605E5C">{{k.note}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin-top: 16px">
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; min-width: 0">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Completions ahead</h3>
+<p style="margin: 2px 0 12px; font-size: 12.5px; color: #605E5C">Scholarships in study ending each month, Dec 2026 – Nov 2027 · each one leaves the allowance roll</p>
+<div style="display: flex; align-items: flex-end; gap: 6px; height: 170px; border-bottom: 1px solid #C2C2C2; padding-top: 18px">
+<sc-for list="{{ends}}" as="c" hint-placeholder-count="8">
+<div style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px" title="{{c.tip}}">
+<span style="font-size: 11.5px; color: #201F1E; font-variant-numeric: tabular-nums">{{c.value}}</span>
+<div style="{{c.bar}}"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 6px; margin-top: 6px">
+<sc-for list="{{ends}}" as="c" hint-placeholder-count="8"><span style="flex: 1 1 0; text-align: center; font-size: 11px; color: #605E5C">{{c.label}}</span></sc-for>
+</div>
+<p style="margin: 10px 0 0; font-size: 12.5px; color: #323130">{{endsNote}}</p>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; min-width: 0">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Award cohorts</h3>
+<p style="margin: 2px 0 12px; font-size: 12.5px; color: #605E5C">{{scopeLabel}} by award year</p>
+<div style="display: flex; align-items: flex-end; gap: 6px; height: 170px; border-bottom: 1px solid #C2C2C2; padding-top: 18px">
+<sc-for list="{{years}}" as="c" hint-placeholder-count="8">
+<div style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px" title="{{c.tip}}">
+<span style="font-size: 11.5px; color: #201F1E; font-variant-numeric: tabular-nums">{{c.value}}</span>
+<div style="{{c.bar}}"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 6px; margin-top: 6px">
+<sc-for list="{{years}}" as="c" hint-placeholder-count="8"><span style="flex: 1 1 0; text-align: center; font-size: 11px; color: #605E5C">{{c.label}}</span></sc-for>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; min-width: 0">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Where scholars study</h3>
+<p style="margin: 2px 0 12px; font-size: 12.5px; color: #605E5C">{{scopeLabel}} by country of study</p>
+<sc-for list="{{countries}}" as="b" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 160px 1fr 52px; gap: 10px; align-items: center; font-size: 13px; padding: 4px 0" title="{{b.tip}}">
+<span style="color: #323130; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{b.label}}</span>
+<div style="background: #F3F2F1; border-radius: 2px; height: 14px"><div style="{{b.bar}}"></div></div>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #201F1E">{{b.value}}</span>
+</div>
+</sc-for>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; min-width: 0">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Top host universities</h3>
+<p style="margin: 2px 0 12px; font-size: 12.5px; color: #605E5C">{{scopeLabel}} at the eight largest hosts</p>
+<sc-for list="{{unis}}" as="b" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 160px 1fr 52px; gap: 10px; align-items: center; font-size: 13px; padding: 4px 0" title="{{b.tip}}">
+<span style="color: #323130; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{b.label}}</span>
+<div style="background: #F3F2F1; border-radius: 2px; height: 14px"><div style="{{b.bar}}"></div></div>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #201F1E">{{b.value}}</span>
+</div>
+</sc-for>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; min-width: 0">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">What they study</h3>
+<p style="margin: 2px 0 12px; font-size: 12.5px; color: #605E5C">{{scopeLabel}} by study field</p>
+<sc-for list="{{fields}}" as="b" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 160px 1fr 52px; gap: 10px; align-items: center; font-size: 13px; padding: 4px 0" title="{{b.tip}}">
+<span style="color: #323130; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{b.label}}</span>
+<div style="background: #F3F2F1; border-radius: 2px; height: 14px"><div style="{{b.bar}}"></div></div>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #201F1E">{{b.value}}</span>
+</div>
+</sc-for>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; min-width: 0">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Programme and gender mix</h3>
+<p style="margin: 2px 0 12px; font-size: 12.5px; color: #605E5C">Share of {{scopeLower}}</p>
+<div style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Programme level</div>
+<div style="display: flex; gap: 2px; height: 22px; border-radius: 4px; overflow: hidden"><div style="{{mix.mscBar}}" title="MSc {{mix.msc}}"></div><div style="{{mix.phdBar}}" title="PhD {{mix.phd}}"></div><div style="{{mix.ugBar}}" title="Undergraduate {{mix.ug}}"></div></div>
+<div style="display: flex; gap: 14px; margin-top: 6px; font-size: 12.5px; color: #323130; flex-wrap: wrap"><span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #257de0; margin-right: 6px"></span>MSc {{mix.msc}}</span><span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #f47230; margin-right: 6px"></span>PhD {{mix.phd}}</span><span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #00b894; margin-right: 6px"></span>Undergraduate {{mix.ug}}</span></div>
+<div style="font-size: 13px; font-weight: 600; margin: 18px 0 6px">Gender</div>
+<div style="display: flex; gap: 2px; height: 22px; border-radius: 4px; overflow: hidden"><div style="{{mix.fBar}}" title="Female {{mix.f}}"></div><div style="{{mix.mBar}}" title="Male {{mix.m}}"></div></div>
+<div style="display: flex; gap: 14px; margin-top: 6px; font-size: 12.5px; color: #323130"><span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #6a4ce2; margin-right: 6px"></span>Female {{mix.f}}</span><span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #8a8886; margin-right: 6px"></span>Male {{mix.m}}</span></div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; min-width: 0">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Where scholars come from</h3>
+<p style="margin: 2px 0 12px; font-size: 12.5px; color: #605E5C">{{scopeLabel}} by geopolitical zone of origin</p>
+<sc-for list="{{zones}}" as="b" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 160px 1fr 52px; gap: 10px; align-items: center; font-size: 13px; padding: 4px 0" title="{{b.tip}}">
+<span style="color: #323130; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{b.label}}</span>
+<div style="background: #F3F2F1; border-radius: 2px; height: 14px"><div style="{{b.bar}}"></div></div>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #201F1E">{{b.value}}</span>
+</div>
+</sc-for>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; min-width: 0">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Top states of origin</h3>
+<p style="margin: 2px 0 12px; font-size: 12.5px; color: #605E5C">{{scopeLabel}} from the ten largest states</p>
+<sc-for list="{{states}}" as="b" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 160px 1fr 52px; gap: 10px; align-items: center; font-size: 13px; padding: 4px 0" title="{{b.tip}}">
+<span style="color: #323130; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{b.label}}</span>
+<div style="background: #F3F2F1; border-radius: 2px; height: 14px"><div style="{{b.bar}}"></div></div>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #201F1E">{{b.value}}</span>
+</div>
+</sc-for>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; min-width: 0">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Record status</h3>
+<p style="margin: 2px 0 12px; font-size: 12.5px; color: #605E5C">All records for this programme, by course dates</p>
+<sc-for list="{{statusBars}}" as="b" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 160px 1fr 52px; gap: 10px; align-items: center; font-size: 13px; padding: 4px 0" title="{{b.tip}}">
+<span style="color: #323130; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{b.label}}</span>
+<div style="background: #F3F2F1; border-radius: 2px; height: 14px"><div style="{{b.bar}}"></div></div>
+<span style="text-align: right; font-variant-numeric: tabular-nums; color: #201F1E">{{b.value}}</span>
+</div>
+</sc-for>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; min-width: 0">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Data quality in today's spreadsheet</h3>
+<p style="margin: 2px 0 12px; font-size: 12.5px; color: #605E5C">All 3,588 records · what the Hub's required fields and validation would fix</p>
+<sc-for list="{{dq}}" as="q" hint-placeholder-count="6">
+<div style="display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #F3F2F1">
+<span style="font-size: 18px; font-weight: 600; width: 64px; text-align: right; font-variant-numeric: tabular-nums">{{q.value}}</span>
+<span style="font-size: 13px; color: #323130; flex: 1 1 auto">{{q.text}}</span>
+</div>
+</sc-for>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px">
+<h1 style="margin: 0 16px 0 0; font-size: 22px; font-weight: 600">{{listTitle}}</h1>
+<button onClick="{{newItem}}" style="background: #03787C; color: #FFFFFF; border: 0; border-radius: 4px; padding: 8px 14px; font-size: 14px; font-weight: 600; cursor: pointer">{{newLabel}}</button>
+<button style="background: #FFFFFF; color: #201F1E; border: 1px solid #C8C6C4; border-radius: 4px; padding: 8px 14px; font-size: 14px">Export to Excel</button>
+<button style="background: #FFFFFF; color: #201F1E; border: 1px solid #C8C6C4; border-radius: 4px; padding: 8px 14px; font-size: 14px">Automate</button>
+<span style="flex: 1 1 auto"></span>
+<span style="font-size: 13px; color: #605E5C">{{listNote}}</span>
+</div>
+
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #03787C; border-radius: 8px; padding: 18px 20px; margin-bottom: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: end">
+<div style="grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">Open a new case</h2>
+<span style="font-size: 13px; color: #605E5C">Saving sends the scholar an email from their programme mailbox and posts the case to their portal.</span>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">Scholar
+<select value="{{form.scholar}}" onChange="{{setScholar}}" style="height: 38px; border: 1px solid #C8C6C4; border-radius: 4px; padding: 0 8px; font-size: 14px; font-weight: 400">
+<sc-for list="{{scholarOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.id}}">{{o.label}}</option></sc-for>
+</select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">Case type
+<select value="{{form.type}}" onChange="{{setType}}" style="height: 38px; border: 1px solid #C8C6C4; border-radius: 4px; padding: 0 8px; font-size: 14px; font-weight: 400">
+<sc-for list="{{typeOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.id}}">{{o.label}}</option></sc-for>
+</select>
+</label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px; min-height: 38px"><input type="checkbox" checked="{{form.hold}}" onChange="{{toggleHold}}" style="width: 18px; height: 18px"> Hold the scholar's payments until closed</label>
+<div style="grid-column: 1 / -1; background: #F3F9F9; border-radius: 6px; padding: 10px 12px; font-size: 13px">Email will be sent from <strong>{{preview.from}}</strong> · {{preview.subject}}</div>
+<div style="grid-column: 1 / -1; display: flex; gap: 8px">
+<button type="button" onClick="{{submitCase}}" style="background: #03787C; color: #FFFFFF; border: 0; border-radius: 4px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer">Open case and notify scholar</button>
+<button type="button" onClick="{{closeForm}}" style="background: #FFFFFF; color: #201F1E; border: 1px solid #C8C6C4; border-radius: 4px; padding: 10px 16px; font-size: 14px; cursor: pointer">Cancel</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{bShow}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #03787C; border-radius: 8px; padding: 18px 20px; margin-bottom: 16px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">New allowance batch · {{b.name}}</h2>
+<span style="font-size: 13px; color: #605E5C">Add scholars by PTDF ID. Each one is checked against the Scholar Register and open cases.</span>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Programme</span><div style="display: flex; gap: 6px"><sc-for list="{{bProgs}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Batch type</span><div style="display: flex; gap: 6px"><sc-for list="{{bTypes}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for></div></div>
+<div style="font-size: 13px"><div style="color: #605E5C">Period</div><strong>{{b.period}}</strong></div>
+<div style="font-size: 13px"><div style="color: #605E5C">Batch number</div><strong>{{b.num}} (next free)</strong></div>
+</div>
+<div style="display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; flex: 1 1 360px">PTDF ID(s): type or paste one or more, separated by commas or spaces
+<input value="{{b.input}}" onChange="{{bSetInput}}" onKeyDown="{{bKey}}" placeholder="e.g. 26MSC407, 26MSC408" style="height: 40px; border: 1px solid #C8C6C4; border-radius: 4px; padding: 0 10px; font-size: 14px; font-weight: 400; font-family: Consolas, monospace">
+</label>
+<button onClick="{{bAdd}}" style="background: #03787C; color: #FFFFFF; border: 0; border-radius: 4px; height: 40px; padding: 0 18px; font-size: 14px; font-weight: 600; cursor: pointer">Add to batch</button>
+<button onClick="{{bClear}}" style="background: #FFFFFF; color: #201F1E; border: 1px solid #C8C6C4; border-radius: 4px; height: 40px; padding: 0 14px; font-size: 14px; cursor: pointer">Clear</button>
+</div>
+<p style="margin: 6px 0 0; font-size: 12.5px; color: #605E5C">Try 26MSC407 to 26MSC440 (new MSc scholars), 25MSC188 (award ends Dec 2026), 23PHD0377 (payment on hold) or 26MSC045 (already in a batch).</p>
+<sc-for list="{{b.msgs}}" as="m" hint-placeholder-count="1"><div style="{{m.style}}">{{m.text}}</div></sc-for>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap">
+<div style="flex: 1 1 240px; height: 8px; background: #EDEBE9; border-radius: 4px; overflow: hidden"><div style="{{b.capBar}}"></div></div>
+<span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">{{b.count}} / 30 scholars · total £{{b.total}}</span>
+</div>
+<div style="overflow-x: auto; margin-top: 12px; border: 1px solid #EDEBE9; border-radius: 6px">
+<table style="font-size: 12px">
+<thead><tr><th style="white-space: normal; min-width: 60px; font-size: 11.5px">S/N</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">PTDF ID</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Name</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">University</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Course (months)</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Departure stamp</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Start date</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">End date</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Living (GBP)</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Accom. (GBP)</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Total monthly</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">No. of months</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Total (GBP)</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Sort code</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Account no.</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">SWIFT</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Bank</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Bank address</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Residential address</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">IBAN</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Tranche</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Months processed</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px">Months remaining</th><th style="white-space: normal; min-width: 60px; font-size: 11.5px"></th></tr></thead>
+<tbody>
+<sc-for list="{{b.rows}}" as="r" hint-placeholder-count="3">
+<tr><td>{{r.sn}}</td><td>{{r.id}}</td><td>{{r.name}}</td><td>{{r.uni}}</td><td>{{r.course}}</td><td>{{r.dep}}</td><td>{{r.start}}</td><td>{{r.end}}</td><td>{{r.living}}</td><td>{{r.accom}}</td><td>{{r.monthly}}</td><td>{{r.months}}</td><td>{{r.total}}</td><td>{{r.sort}}</td><td>{{r.acct}}</td><td>{{r.swift}}</td><td>{{r.bank}}</td><td>{{r.bankAddr}}</td><td>{{r.addr}}</td><td>{{r.iban}}</td><td>{{r.tranche}}</td><td>{{r.processed}}</td><td>{{r.remaining}}</td><td><button onClick="{{r.remove}}" aria-label="Remove {{r.name}}" style="background: none; border: 0; color: #A4262C; cursor: pointer; font-size: 13px; padding: 4px 6px">Remove</button></td></tr>
+</sc-for>
+<tr><td colspan="11"></td><td style="font-weight: 600">TOTAL</td><td style="font-weight: 600; text-align: right">{{b.total}}</td><td colspan="11"></td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap">
+<button onClick="{{bGenerate}}" style="background: #03787C; color: #FFFFFF; border: 0; border-radius: 4px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer">Generate Excel and PDF</button>
+<button onClick="{{bClose}}" style="background: #FFFFFF; color: #201F1E; border: 1px solid #C8C6C4; border-radius: 4px; padding: 10px 16px; font-size: 14px; cursor: pointer">Cancel</button>
+</div>
+<sc-if value="{{b.generated}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="margin-top: 16px; border: 1px solid #9FD89F; background: #F1FAF1; border-radius: 6px; padding: 14px 16px">
+<div style="font-size: 14px; font-weight: 600; color: #107C10">Files created and saved to Allowance Batches › {{b.folder}} › {{b.name}}</div>
+<div style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap">
+<a href="files/batch-sample.xlsx" download="{{b.file}}.xlsx" target="_blank" style="display: flex; gap: 10px; align-items: center; background: #FFFFFF; border: 1px solid #C8C6C4; border-radius: 6px; padding: 10px 12px; text-decoration: none; color: #201F1E; font-size: 13px; min-height: 44px; box-sizing: border-box"><span style="background: #107C41; color: #FFFFFF; font-weight: 700; font-size: 11px; border-radius: 3px; padding: 3px 5px">XLSX</span>{{b.file}}.xlsx</a>
+<a href="files/batch-sample.pdf" download="{{b.file}}.pdf" target="_blank" style="display: flex; gap: 10px; align-items: center; background: #FFFFFF; border: 1px solid #C8C6C4; border-radius: 6px; padding: 10px 12px; text-decoration: none; color: #201F1E; font-size: 13px; min-height: 44px; box-sizing: border-box"><span style="background: #C43E1C; color: #FFFFFF; font-weight: 700; font-size: 11px; border-radius: 3px; padding: 3px 5px">PDF</span>{{b.file}}.pdf</a>
+</div>
+<p style="margin: 10px 0 0; font-size: 12.5px; color: #323130">{{b.fileNote}}</p>
+<button onClick="{{bSend}}" style="margin-top: 10px; background: #03787C; color: #FFFFFF; border: 0; border-radius: 4px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer">Send batch to Internal Audit</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{hasSent}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="background: #FFFFFF; border: 1px solid #EDEBE9; border-left: 0; border-radius: 8px; margin-bottom: 16px; overflow: hidden">
+<div style="background: #DFF6DD; color: #107C10; font-size: 14px; font-weight: 600; padding: 10px 16px">Case {{sent.caseId}} opened · automated email sent · filed to {{sent.name}}'s Correspondence folder · shown in their portal</div>
+<div style="padding: 14px 16px; font-size: 14px; display: grid; grid-template-columns: 80px 1fr; gap: 6px 12px">
+<span style="color: #605E5C">From</span><span>{{sent.from}}</span>
+<span style="color: #605E5C">To</span><span>{{sent.name}} (registered email)</span>
+<span style="color: #605E5C">Subject</span><strong>{{sent.subject}}</strong>
+<span></span><div style="white-space: pre-line; color: #323130; background: #FAF9F8; border-radius: 6px; padding: 12px; margin-top: 4px">{{sent.body}}</div>
+</div>
+</div>
+</sc-if>
+<div style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; overflow-x: auto">
+<table>
+<thead><tr><sc-for list="{{cols}}" as="c" hint-placeholder-count="6"><th>{{c}}</th></sc-for></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="6">
+<tr>
+<td style="font-weight: 600; color: #03787C">{{row.a}}</td>
+<td><sc-if value="{{row.canOpen}}" hint-placeholder-val="{{ false }}"><button onClick="{{row.open}}" style="background: none; border: 0; padding: 0; font-size: 14px; color: #03787C; text-decoration: underline; cursor: pointer">{{row.b}}</button></sc-if><sc-if value="{{row.plain}}" hint-placeholder-val="{{ true }}">{{row.b}}</sc-if></td>
+<td>{{row.c}}</td>
+<td>{{row.d}}</td>
+<td>{{row.e}}</td>
+<td><span style="{{row.pill}}">{{row.f}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="font-size: 13px; color: #605E5C; margin-top: 12px">{{listFoot}}</p>
+</sc-if>
+
+<sc-if value="{{isFile}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; color: #605E5C">Scholar Files › {{f.id}} · {{f.name}}</div>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 8px; flex-wrap: wrap">
+<h1 style="margin: 0; font-size: 22px; font-weight: 600">{{f.name}}</h1>
+<span style="{{f.pill}}">{{f.status}}</span>
+<span style="flex: 1 1 auto"></span>
+<button onClick="{{goRegister}}" style="background: #FFFFFF; color: #201F1E; border: 1px solid #C8C6C4; border-radius: 4px; padding: 8px 14px; font-size: 14px; cursor: pointer">Back to register</button>
+</div>
+<div style="font-size: 14px; color: #605E5C; margin-top: 4px">PTDF ID {{f.id}} · {{f.prog}} · {{f.uni}} · Ends {{f.end}}</div>
+
+<div style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; align-items: flex-start">
+<section style="flex: 999 1 600px; min-width: 0; background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">Correspondence</h2>
+<span style="background: #DEECF9; color: #005A9E; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px">Filed automatically from Outlook</span>
+</div>
+<p style="margin: 6px 0 0; font-size: 13px; color: #605E5C">Every email to or from this scholar, from any OSS, Audit or F&amp;A mailbox, is saved here with its attachments.</p>
+<div style="overflow-x: auto; margin-top: 10px">
+<table>
+<thead><tr><th></th><th>Subject</th><th>From / To</th><th>Date</th><th>Attachments</th></tr></thead>
+<tbody>
+<sc-for list="{{mail}}" as="m" hint-placeholder-count="5">
+<tr><td><span style="{{m.pill}}">{{m.dir}}</span></td><td style="font-weight: 600">{{m.subject}}</td><td>{{m.who}}</td><td>{{m.date}}</td><td>{{m.att}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<section style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px">
+<h2 style="margin: 0 0 10px; font-size: 17px; font-weight: 600">Scholar file folders</h2>
+<sc-for list="{{folders}}" as="d" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F3F2F1; font-size: 14px">
+<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1H7l2 2h6.5A1.5 1.5 0 0 1 17 4.5v7A1.5 1.5 0 0 1 15.5 13h-13A1.5 1.5 0 0 1 1 11.5z" fill="#F4C76B" stroke="#C99A2E"/></svg>
+<span style="flex: 1 1 auto">{{d.name}}</span><span style="color: #605E5C; font-size: 13px">{{d.count}} items</span>
+</div>
+</sc-for>
+<h3 style="margin: 18px 0 6px; font-size: 14px; font-weight: 600">How filing works</h3>
+<ol style="margin: 0; padding-left: 18px; font-size: 13px; color: #484644; display: flex; flex-direction: column; gap: 4px">
+<li>Mail to or from the scholar's registered email, or with their PTDF ID in the subject, is matched.</li>
+<li>Power Automate saves the message as PDF, plus attachments, in this Correspondence folder.</li>
+<li>Unmatched mail goes to a triage queue for OSS to file in one click.</li>
+</ol>
+</section>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px">
+<sc-for list="{{fileTotals}}" as="k" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 14px 16px">
+<div style="font-size: 12.5px; color: #605E5C">{{k.label}}</div>
+<div style="font-size: 22px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums">{{k.value}}</div>
+<div style="font-size: 12px; color: #605E5C">{{k.note}}</div>
+</div>
+</sc-for>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; margin-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">Tuition invoices and payments</h2>
+<span style="font-size: 13px; color: #605E5C">Each invoice from receipt to payment, with its payment mandate</span>
+</div>
+<div style="overflow-x: auto; margin-top: 10px">
+<table>
+<thead><tr><th>Session</th><th>Invoice</th><th>University</th><th>Amount</th><th>Stage</th><th>Paid on</th><th>Payment voucher</th><th>Mandate No.</th></tr></thead>
+<tbody>
+<sc-for list="{{tuition}}" as="t" hint-placeholder-count="3">
+<tr><td style="font-weight: 600">{{t.session}}</td><td>{{t.inv}}</td><td>{{t.uni}}</td><td style="font-variant-numeric: tabular-nums">{{t.amount}}</td><td><span style="{{t.pill}}">{{t.stage}}</span></td><td>{{t.paid}}</td><td>{{t.pv}}</td><td style="font-family: Consolas, monospace; font-size: 13px">{{t.mandate}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #EDEBE9; border-radius: 8px; padding: 18px 20px; margin-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">Allowance payments</h2>
+<span style="font-size: 13px; color: #605E5C">Paid twice a year, six months per payment</span>
+</div>
+<div style="overflow-x: auto; margin-top: 10px">
+<table>
+<thead><tr><th>Period</th><th>Batch</th><th>Amount</th><th>Status</th><th>Value date</th><th>Payment voucher</th><th>Mandate No.</th></tr></thead>
+<tbody>
+<sc-for list="{{allow}}" as="t" hint-placeholder-count="3">
+<tr><td style="font-weight: 600">{{t.period}}</td><td>{{t.batch}}</td><td style="font-variant-numeric: tabular-nums">{{t.amount}}</td><td><span style="{{t.pill}}">{{t.status}}</span></td><td>{{t.date}}</td><td>{{t.pv}}</td><td style="font-family: Consolas, monospace; font-size: 13px">{{t.mandate}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<p style="font-size: 13px; color: #605E5C; margin-top: 10px">Payment lines are posted by F&amp;A with the mandate number, so OSS, Internal Audit and the scholar see the same record. Amounts and mandate numbers here are samples.</p>
+</sc-if>
+
+</div>
+</div>
+</script>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { level: 'all', pop: 'now', view: 'home', role: 'oss', done: {}, fileId: '23PHD0377', showForm: false, form: { scholar: '25MSC188', type: 'visa', hold: true }, newCases: [], sent: null, bOpen: false, bProg: 'msc', bType: 'initial', bIds: ["26MSC401", "26MSC402", "26MSC403", "26MSC404", "26MSC405", "26MSC406"], bInput: '', bMsgs: [], bGen: false, made: [] }; }
+  renderVals() {
+    const P = {
+      green: 'background:#DFF6DD;color:#107C10',
+      amber: 'background:#FFF4CE;color:#8A5A00',
+      red: 'background:#FDE7E9;color:#A4262C',
+      blue: 'background:#DEECF9;color:#005A9E',
+      grey: 'background:#F3F2F1;color:#484644'
+    };
+    const pill = (k) => P[k] + ';font-size:12px;font-weight:600;padding:3px 10px;border-radius:12px;display:inline-block';
+    const view = this.state.view, role = this.state.role;
+    const navDefs = [['home','Home'],['register','Scholar Register'],['invoices','Tuition Invoices'],['batches','Allowance Batches'],['cases','Cases'],['confirm','Payment Confirmations'],['emails','Automated Emails'],['file','Scholar Files']];
+    const nav = navDefs.map(([id, label]) => ({ label, pick: () => this.setState({ view: id }),
+      style: 'background:none;border:0;border-bottom:3px solid ' + (view === id ? '#03787C' : 'transparent') + ';padding:10px 12px;font-size:14px;cursor:pointer;color:#201F1E;font-weight:' + (view === id ? '600' : '400') }));
+    const roleDefs = [['oss','OSS Officer'],['audit','Internal Audit'],['fa','F&A']];
+    const roles = roleDefs.map(([id, label]) => ({ label, pick: () => this.setState({ role: id }),
+      style: 'border:1px solid ' + (role === id ? '#03787C' : '#C8C6C4') + ';background:' + (role === id ? '#E6F3F3' : '#FFFFFF') + ';color:#201F1E;border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer;font-weight:' + (role === id ? '600' : '400') }));
+    const taskDefs = {
+      oss: [['t1','Verify invoice INV-2611 · University of Leeds','Tuition · £14,250 · received 21 Nov'],['t2','Extension request · Chidinma Okafor','PhD Petroleum Eng. · new end date 30 Jun 2027'],['t3','Name change case CS-0418','Marriage certificate uploaded · bank update pending']],
+      audit: [['a1','Review invoice INV-2604 · Univ. of Aberdeen','Tuition · £9,800 · verified by OSS 19 Nov'],['a2','Review MSc-Biannual-Batch-4 · Jan–Jun 2027','28 scholars · 1 excluded · 1 pro-rated'],['a3','Query on INV-2598','Fee differs from schedule by £600']],
+      fa: [['f1','Pay MSc-Biannual-Batch-1 · Jan–Jun 2027','30 scholars · £238,050 · approved by Audit'],['f2','Pay INV-2590 · Imperial College London','Tuition · £21,600 · due 5 Dec'],['f3','Confirm bank update · Aisha Bello','Case CS-0418']]
+    };
+    const tasks = taskDefs[role].map(([id, title, meta]) => ({ title, meta, done: !!this.state.done[id], open: !this.state.done[id],
+      approve: () => this.setState({ done: { ...this.state.done, [id]: true } }) }));
+    const kpis = [
+      { label: 'Scholars in study', value: '1,218', note: 'At 210 universities in 15 countries' },
+      { label: 'Invoices awaiting action', value: '23', note: '9 with Internal Audit' },
+      { label: 'Open cases', value: '17', note: '6 holding a payment' },
+      { label: 'Jan–Jun 2027 allowances', value: '43 batches', note: 'Max 30 scholars each · 9 with Audit' }
+    ];
+    const expiring = [
+      ['Emeka Nwosu','MSc Gas Engineering','15 Dec 2026',20,'amber','Excluded'],
+      ['Fatima Abubakar','MSc Petroleum Geoscience','31 Dec 2026',36,'amber','Excluded'],
+      ['Tunde Adeyemi','PhD Chemical Engineering','10 Jan 2027',46,'amber','Pro-rated to 10 Jan'],
+      ['Ngozi Eze','MSc Energy Economics','20 Jan 2027',56,'amber','Pro-rated to 20 Jan']
+    ].map(([name, prog, end, days, k, next]) => ({ name, prog, end, days, next, pill: pill(days <= 30 ? 'red' : k) }));
+    const L = {
+      register: { t: 'Scholar Register', n: '1,218 in study · sample rows shown', cols: ['PTDF ID','Name','Programme','University','End date','Status'],
+        f: 'Each scholar has one record. Name, bank and date changes are made only through a verified case. Rows shown are fictional samples; the insights on Home use the real database totals.',
+        r: [['23PHD0412','Chidinma Okafor','PhD Petroleum Eng.','University of Manchester','30 Sep 2026','Extension pending','amber'],
+            ['25MSC188','Emeka Nwosu','MSc Gas Engineering','University of Aberdeen','15 Dec 2026','Ending soon','red'],
+            ['25MSC231','Fatima Abubakar','MSc Petroleum Geoscience','Imperial College London','31 Dec 2026','Ending soon','amber'],
+            ['23PHD0377','Aisha Bello','PhD Process Safety','University of Leeds','30 Sep 2027','On hold · case','red'],
+            ['26MSC045','Ibrahim Musa','MSc Reservoir Eng.','Heriot-Watt University','30 Sep 2027','Active','green'],
+            ['26MSC102','Blessing Etim','MSc Renewable Energy','University of Strathclyde','30 Sep 2027','Active','green'],
+            ['23PHD0290','Tunde Adeyemi','PhD Chemical Eng.','University of Surrey','10 Jan 2027','Active','green']] },
+      invoices: { t: 'Tuition Invoices', n: 'OSS verify → Audit review → F&A payment', cols: ['Invoice','Scholar','University','Amount','Due','Stage'],
+        f: 'Invoices sent to the dedicated mailbox are logged and linked to the scholar automatically. Overdue items escalate after 5 working days.',
+        r: [['INV-2611','Ibrahim Musa','Heriot-Watt University','£14,250','12 Dec 2026','OSS verification','blue'],
+            ['INV-2604','Blessing Etim','University of Strathclyde','£9,800','8 Dec 2026','Audit review','amber'],
+            ['INV-2598','Chidinma Okafor','University of Manchester','£12,400','1 Dec 2026','Returned · query','red'],
+            ['INV-2590','Fatima Abubakar','Imperial College London','£21,600','5 Dec 2026','F&A payment','blue'],
+            ['INV-2571','Tunde Adeyemi','University of Surrey','£11,900','20 Nov 2026','Paid','green']] },
+      batches: { t: 'Allowance Batches', n: 'Jan–Jun 2027: 43 batches · max 30 scholars · £1,322.50 a month (living £460 + accommodation £862.50)', cols: ['Batch','Period','Scholars','Total','Excluded / pro-rated','Stage'],
+        f: 'Batches are named Programme-Type-Batch-N: Initial batches pay new scholars on arrival; Biannual batches pay six months at a time. The Hub splits each cycle into batches of no more than 30 scholars (Jan–Jun 2027: MSc 16, PhD 23, Undergraduate 4) and won\'t let a 31st scholar be added. Awards ending mid-period are pro-rated; ended, held or missing-visa scholars are excluded. Preparer and approver must be different people.',
+        r: [['MSc-Biannual-Batch-1','Jan–Jun 2027','30','£238,050','0 / 0','F&A payment','blue'],
+            ['MSc-Biannual-Batch-4','Jan–Jun 2027','28','£214,642','1 / 1','Audit review','amber'],
+            ['PhD-Biannual-Batch-2','Jan–Jun 2027','30','£238,050','0 / 0','Audit review','amber'],
+            ['PhD-Biannual-Batch-10','Jan–Jun 2027','29','£230,115','1 / 0','Audit review','amber'],
+            ['UG-Biannual-Batch-1','Jan–Jun 2027','30','£238,050','0 / 0','OSS preparing','grey'],
+            ['MSc-Initial-Batch-3','Initial · 2026 intake','30','£238,050','—','Paid','green'],
+            ['PhD-Initial-Batch-1','Initial · 2026 intake','24','£190,440','—','Paid','green'],
+            ['MSc-Initial-Batch-2','Initial · 2026 intake','30','£238,050','—','Paid','green']] },
+      cases: { t: 'Cases', n: '17 open · 6 holding payments', cols: ['Case','Scholar','Type','Owner','Opened','Status'],
+        f: 'A case on payment details places a hold that lifts automatically when the case closes.',
+        r: [['CS-0418','Aisha Bello','Marital name change','A. Ogunleye (OSS)','18 Nov 2026','Payment hold','red'],
+            ['CS-0421','Emeka Nwosu','Invalid visa upload','K. Danjuma (OSS)','20 Nov 2026','Awaiting scholar','amber'],
+            ['CS-0409','Ibrahim Musa','Bank account mismatch','F&A desk','12 Nov 2026','With F&A','blue'],
+            ['CS-0397','Ngozi Eze','Enrolment letter query','A. Ogunleye (OSS)','4 Nov 2026','Closed','green']] },
+      confirm: { t: 'Payment Confirmations', n: 'Posted once by F&A, visible to OSS, Audit and the scholar', cols: ['Reference','Type','Payee','Amount','Value date','Status'],
+        f: 'Each confirmation links to its invoice or batch and locks the record for audit.',
+        r: [['PV-88213','Tuition','University of Surrey','£11,900','20 Nov 2026','Confirmed','green'],
+            ['PV-88174','Tuition','University of Aberdeen','£10,300','28 Oct 2026','Confirmed','green'],
+            ['PV-74460','Allowance batch','PhD-Biannual-Batch-10 · Jul–Dec 2026 · 30 scholars','£238,050','3 Jul 2026','Confirmed','green']] }
+    };
+    const reg = L.register.r;
+    const st = this.state, nc = st.newCases;
+    const mailboxFor = (prog) => (prog.indexOf('PhD') === 0 ? 'oss_phd' : 'oss_msc') + '@ptdf.gov.ng';
+    const T = {
+      visa: ['Invalid visa upload', 'Action needed: your visa document could not be verified', 'The visa document on your file could not be verified. It is unreadable, expired, or does not match your passport details.\n\nPlease upload a clear, valid copy (both sides of your BRP, or your visa page) in the Scholar Portal under My cases.'],
+      name: ['Marital name change', 'Your change-of-name request has been opened', 'We have opened a case to update your name on our records.\n\nPlease upload your marriage certificate and a bank letter in your new name in the Scholar Portal under My cases.'],
+      bank: ['Bank account mismatch', 'Action needed: your bank details do not match our records', 'The account name or details from your bank do not match your scholarship record.\n\nPlease upload a recent bank letter in the Scholar Portal under My cases.'],
+      enrol: ['Enrolment letter required', 'Action needed: confirm your current enrolment', 'We need a current enrolment letter from your university before your next payment.\n\nPlease upload it in the Scholar Portal under My cases.']
+    };
+    const draft = (f) => {
+      const sc = reg.find((x) => x[0] === f.scholar) || reg[0];
+      const t = T[f.type], id = 'CS-' + String(424 + nc.length).padStart(4, '0');
+      const desk = sc[2].indexOf('PhD') === 0 ? 'PhD' : 'MSc';
+      const body = 'Dear ' + sc[1].split(' ')[0] + ',\n\n' + t[2] + '\n\n' + (f.hold ? 'Your allowance and tuition payments are on hold until this case is closed. ' : '') + 'Reply to this case in the portal and your response goes straight to the case officer.\n\nCase reference: ' + id + '\n\nOSS ' + desk + ' Desk\nOverseas Scholarship Scheme, PTDF';
+      return { caseId: id, sid: sc[0], name: sc[1], typeLabel: t[0], hold: f.hold, from: mailboxFor(sc[2]), subject: t[1] + ' (' + id + ')', body };
+    };
+    const preview = draft(st.form);
+    L.cases.r = nc.map((c) => [c.caseId, c.name, c.typeLabel, 'A. Ogunleye (OSS)', '25 Nov 2026', c.hold ? 'Payment hold · awaiting scholar' : 'Awaiting scholar', c.hold ? 'red' : 'amber'])
+      .concat([['CS-0423', 'Aisha Bello', 'Invalid visa upload', 'K. Danjuma (OSS)', '21 Nov 2026', 'Payment hold · awaiting scholar', 'red']], L.cases.r);
+    L.emails = { t: 'Automated Emails', n: 'Sent from each scholar\'s programme mailbox', cols: ['Sent', 'Trigger', 'From', 'To', 'Subject', 'Status'],
+      f: 'Every automated email goes out from the scholar\'s programme mailbox (oss_msc@ for MSc, oss_phd@ for PhD), so replies reach the right desk, and a copy is filed in the scholar\'s Correspondence folder. Triggers: case opened, updated or closed; tuition invoice received and paid; allowance batch in process and paid; scholarship ending at 90, 60 and 30 days; document accepted or rejected.',
+      r: nc.slice().reverse().map((c) => ['25 Nov · just now', 'Case opened · ' + c.typeLabel.toLowerCase(), c.from.split('@')[0] + '@', c.name, c.subject, 'Delivered', 'green']).concat([
+        ['25 Nov 09:12', 'Tuition invoice received', 'oss_msc@', 'Ibrahim Musa', 'Your tuition invoice INV-2611 has been received', 'Delivered', 'green'],
+        ['24 Nov 16:40', 'Allowance batch in process', 'oss_msc@ / oss_phd@', '1,214 scholars · 43 batches', 'Your Jan–Jun 2027 allowance is being processed', 'Delivered', 'green'],
+        ['21 Nov 11:05', 'Case opened · invalid visa', 'oss_phd@', 'Aisha Bello', 'Action needed: your visa document could not be verified (CS-0423)', 'Delivered', 'green'],
+        ['20 Nov 15:22', 'Tuition paid', 'oss_phd@', 'Tunde Adeyemi', 'Your 2026/27 tuition has been paid (PV-88213)', 'Delivered', 'green'],
+        ['20 Nov 08:00', 'Scholarship ending · 30 days', 'oss_msc@', 'Emeka Nwosu', 'Your scholarship ends on 15 Dec 2026', 'Delivered', 'green'],
+        ['18 Nov 10:31', 'Case opened · name change', 'oss_phd@', 'Aisha Bello', 'Your change-of-name request has been opened (CS-0418)', 'Delivered', 'green']]) };
+
+    const AGG = {"now_all":{"n":1218,"female":410,"unis":210,"countries":15,"levels":{"msc":460,"phd":667,"ug":91},"countries_l":[["United Kingdom",971],["Germany",78],["France",71],["Malaysia",67],["USA",11],["Canada",7],["Other",13]],"fields":[["Engineering",361],["Management",222],["Sciences/Geo-Sciences",195],["Computing",170],["Environmental",150],["Not recorded",120]],"zones":[["North-East",261],["North-West",281],["South-South",238],["North-Central",189],["South-West",149],["South-East",100],["Not recorded",0]],"states":[["Adamawa",89],["Katsina",61],["Kano",60],["Borno",58],["Cross River",58],["Bayelsa",50],["Kaduna",45],["Bauchi",40],["Kwara",39],["Akwa Ibom",39]],"unis_l":[["Heriot Watt University",117],["University of Aberdeen",82],["University of Manchester",72],["University of Salford",56],["University of Strathclyde",41],["University of Birmingham",41],["Cranfield University",41],["Newcastle University",34]],"years":[["2017",1],["2018",0],["2019",11],["2020",28],["2021",1],["2022",161],["2023",266],["2024",196],["2025",383],["2026",171]],"status":{"Active":1218,"Not started":0,"Completed":0,"No dates":0},"ends":[["Dec 26",3],["Jan 27",105],["Feb 27",22],["Mar 27",24],["Apr 27",22],["May 27",79],["Jun 27",16],["Jul 27",10],["Aug 27",9],["Sep 27",324],["Oct 27",27],["Nov 27",13]],"medfee":24450},"now_msc":{"n":460,"female":191,"unis":54,"countries":1,"levels":{"msc":460,"phd":0,"ug":0},"countries_l":[["United Kingdom",460],["Germany",0],["France",0],["Malaysia",0],["USA",0],["Canada",0],["Other",0]],"fields":[["Engineering",111],["Management",99],["Sciences/Geo-Sciences",65],["Computing",72],["Environmental",29],["Not recorded",84]],"zones":[["North-East",111],["North-West",90],["South-South",104],["North-Central",66],["South-West",60],["South-East",29],["Not recorded",0]],"states":[["Adamawa",48],["Cross River",32],["Borno",25],["Akwa Ibom",23],["Katsina",22],["Kano",21],["Bayelsa",19],["Bauchi",18],["Kwara",18],["Kebbi",15]],"unis_l":[["Heriot Watt University",73],["University of Aberdeen",51],["University of Manchester",35],["University of Salford",35],["University of Birmingham",22],["Coventry University",21],["University of East London",20],["University of Liverpool",19]],"years":[["2017",0],["2018",0],["2019",0],["2020",0],["2021",0],["2022",4],["2023",18],["2024",47],["2025",285],["2026",106]],"status":{"Active":460,"Not started":0,"Completed":0,"No dates":0},"ends":[["Dec 26",1],["Jan 27",72],["Feb 27",8],["Mar 27",4],["Apr 27",9],["May 27",64],["Jun 27",6],["Jul 27",2],["Aug 27",3],["Sep 27",274],["Oct 27",3],["Nov 27",7]],"medfee":25840},"now_phd":{"n":667,"female":169,"unis":164,"countries":8,"levels":{"msc":0,"phd":667,"ug":0},"countries_l":[["United Kingdom",443],["Germany",78],["France",71],["Malaysia",67],["USA",4],["Canada",2],["Other",2]],"fields":[["Engineering",238],["Management",103],["Sciences/Geo-Sciences",113],["Computing",74],["Environmental",118],["Not recorded",21]],"zones":[["North-East",134],["North-West",172],["South-South",114],["North-Central",110],["South-West",74],["South-East",63],["Not recorded",0]],"states":[["Kano",36],["Adamawa",35],["Katsina",35],["Kaduna",30],["Borno",30],["Bayelsa",26],["Cross River",24],["Sokoto",21],["Plateau",21],["Bauchi",20]],"unis_l":[["Heriot Watt University",43],["University of Manchester",36],["Cranfield University",33],["University of Aberdeen",31],["Newcastle University",27],["University of Strathclyde",24],["University of Salford",21],["Universiti Teknologi Malaysia",20]],"years":[["2017",1],["2018",0],["2019",6],["2020",22],["2021",1],["2022",126],["2023",232],["2024",131],["2025",88],["2026",60]],"status":{"Active":667,"Not started":0,"Completed":0,"No dates":0},"ends":[["Dec 26",2],["Jan 27",30],["Feb 27",14],["Mar 27",20],["Apr 27",13],["May 27",14],["Jun 27",10],["Jul 27",7],["Aug 27",5],["Sep 27",29],["Oct 27",23],["Nov 27",6]],"medfee":22264},"now_ug":{"n":91,"female":50,"unis":64,"countries":10,"levels":{"msc":0,"phd":0,"ug":91},"countries_l":[["United Kingdom",68],["Germany",0],["France",0],["Malaysia",0],["USA",7],["Canada",5],["Other",11]],"fields":[["Engineering",12],["Management",20],["Sciences/Geo-Sciences",17],["Computing",24],["Environmental",3],["Not recorded",15]],"zones":[["North-East",16],["North-West",19],["South-South",20],["North-Central",13],["South-West",15],["South-East",8],["Not recorded",0]],"states":[["Adamawa",6],["Delta",6],["Bayelsa",5],["Kebbi",4],["Ondo",4],["Kogi",4],["Imo",4],["Katsina",4],["Kaduna",4],["Rivers",3]],"unis_l":[["Robert Gordon University",6],["University of Portsmouth",5],["University of Nottingham",4],["University of Wolverhampton",4],["University of Debrecen",3],["University of Glasgow",3],["Coventry University",3],["American University of Barbados",2]],"years":[["2017",0],["2018",0],["2019",5],["2020",6],["2021",0],["2022",31],["2023",16],["2024",18],["2025",10],["2026",5]],"status":{"Active":91,"Not started":0,"Completed":0,"No dates":0},"ends":[["Dec 26",0],["Jan 27",3],["Feb 27",0],["Mar 27",0],["Apr 27",0],["May 27",1],["Jun 27",0],["Jul 27",1],["Aug 27",1],["Sep 27",21],["Oct 27",1],["Nov 27",0]],"medfee":18250},"all_all":{"n":3588,"female":1152,"unis":325,"countries":21,"levels":{"msc":1940,"phd":1469,"ug":179},"countries_l":[["United Kingdom",2991],["Germany",195],["France",194],["Malaysia",137],["USA",25],["Canada",13],["Other",33]],"fields":[["Engineering",1122],["Management",629],["Sciences/Geo-Sciences",623],["Computing",466],["Environmental",360],["Not recorded",388]],"zones":[["North-East",743],["North-West",846],["South-South",664],["North-Central",560],["South-West",440],["South-East",335],["Not recorded",0]],"states":[["Adamawa",237],["Katsina",174],["Kano",172],["Borno",157],["Cross River",124],["Bayelsa",124],["Delta",119],["Kaduna",119],["Kogi",114],["Akwa Ibom",111]],"unis_l":[["Heriot Watt University",376],["University of Aberdeen",291],["University of Manchester",170],["University of Salford",161],["Cranfield University",146],["Coventry University",127],["University of Strathclyde",122],["Robert Gordon University",117]],"years":[["2017",4],["2018",2],["2019",601],["2020",480],["2021",2],["2022",619],["2023",588],["2024",346],["2025",587],["2026",359]],"status":{"Active":1218,"Not started":258,"Completed":1335,"No dates":777},"ends":[["Dec 26",3],["Jan 27",105],["Feb 27",22],["Mar 27",24],["Apr 27",22],["May 27",79],["Jun 27",16],["Jul 27",10],["Aug 27",9],["Sep 27",324],["Oct 27",27],["Nov 27",13]],"medfee":21930},"all_msc":{"n":1940,"female":720,"unis":93,"countries":1,"levels":{"msc":1940,"phd":0,"ug":0},"countries_l":[["United Kingdom",1940],["Germany",0],["France",0],["Malaysia",0],["USA",0],["Canada",0],["Other",0]],"fields":[["Engineering",547],["Management",397],["Sciences/Geo-Sciences",333],["Computing",264],["Environmental",145],["Not recorded",254]],"zones":[["North-East",415],["North-West",441],["South-South",393],["North-Central",277],["South-West",243],["South-East",171],["Not recorded",0]],"states":[["Adamawa",151],["Katsina",94],["Kano",92],["Borno",88],["Cross River",79],["Bayelsa",73],["Delta",72],["Akwa Ibom",66],["Kebbi",63],["Bauchi",62]],"unis_l":[["Heriot Watt University",308],["University of Aberdeen",223],["University of Salford",118],["Coventry University",112],["University of Manchester",99],["Robert Gordon University",77],["University of Birmingham",76],["Imperial College London",71]],"years":[["2017",2],["2018",1],["2019",270],["2020",233],["2021",0],["2022",321],["2023",313],["2024",176],["2025",437],["2026",187]],"status":{"Active":460,"Not started":159,"Completed":947,"No dates":374},"ends":[["Dec 26",1],["Jan 27",72],["Feb 27",8],["Mar 27",4],["Apr 27",9],["May 27",64],["Jun 27",6],["Jul 27",2],["Aug 27",3],["Sep 27",274],["Oct 27",3],["Nov 27",7]],"medfee":23248},"all_phd":{"n":1469,"female":344,"unis":259,"countries":14,"levels":{"msc":0,"phd":1469,"ug":0},"countries_l":[["United Kingdom",917],["Germany",195],["France",194],["Malaysia",137],["USA",10],["Canada",3],["Other",13]],"fields":[["Engineering",546],["Management",194],["Sciences/Geo-Sciences",259],["Computing",160],["Environmental",212],["Not recorded",98]],"zones":[["North-East",295],["North-West",357],["South-South",240],["North-Central",249],["South-West",176],["South-East",152],["Not recorded",0]],"states":[["Adamawa",74],["Katsina",72],["Kano",70],["Borno",63],["Kaduna",54],["Jigawa",45],["Bayelsa",43],["Bauchi",43],["Cross River",43],["Yobe",42]],"unis_l":[["Cranfield University",77],["University of Manchester",70],["University of Aberdeen",68],["Heriot Watt University",67],["University of Strathclyde",61],["Newcastle University",42],["University of Salford",40],["Universiti Teknologi PETRONAS",39]],"years":[["2017",2],["2018",0],["2019",280],["2020",226],["2021",2],["2022",252],["2023",258],["2024",152],["2025",132],["2026",165]],"status":{"Active":667,"Not started":90,"Completed":342,"No dates":370},"ends":[["Dec 26",2],["Jan 27",30],["Feb 27",14],["Mar 27",20],["Apr 27",13],["May 27",14],["Jun 27",10],["Jul 27",7],["Aug 27",5],["Sep 27",29],["Oct 27",23],["Nov 27",6]],"medfee":19939},"all_ug":{"n":179,"female":88,"unis":97,"countries":12,"levels":{"msc":0,"phd":0,"ug":179},"countries_l":[["United Kingdom",134],["Germany",0],["France",0],["Malaysia",0],["USA",15],["Canada",10],["Other",20]],"fields":[["Engineering",29],["Management",38],["Sciences/Geo-Sciences",31],["Computing",42],["Environmental",3],["Not recorded",36]],"zones":[["North-East",33],["North-West",48],["South-South",31],["North-Central",34],["South-West",21],["South-East",12],["Not recorded",0]],"states":[["Adamawa",12],["Niger",12],["Kaduna",11],["Kogi",10],["Kano",10],["Katsina",8],["Delta",8],["Kwara",8],["Bayelsa",8],["Kebbi",6]],"unis_l":[["University of Portsmouth",9],["Robert Gordon University",8],["University of Nottingham",8],["Coventry University",7],["University of Wolverhampton",6],["University of Glasgow",6],["University of Reading",5],["University of Birmingham",5]],"years":[["2017",0],["2018",1],["2019",51],["2020",21],["2021",0],["2022",46],["2023",17],["2024",18],["2025",18],["2026",7]],"status":{"Active":91,"Not started":9,"Completed":46,"No dates":33},"ends":[["Dec 26",0],["Jan 27",3],["Feb 27",0],["Mar 27",0],["Apr 27",0],["May 27",1],["Jun 27",0],["Jul 27",1],["Aug 27",1],["Sep 27",21],["Oct 27",1],["Nov 27",0]],"medfee":17750},"dq":{"records":3588,"noDates":777,"noField":388,"dupEmail":93,"badId":131,"noAward":1017,"noPof":852,"noFee":866,"oddFee":114,"activeNoAward":66,"notStarted":258}};
+    const lv = st.level, pop = st.pop;
+    const A = AGG[pop + '_' + lv], ALL = AGG['all_' + lv];
+    const fmt = (n) => Number(n).toLocaleString('en-GB');
+    const pct = (a, b) => b ? (100 * a / b).toFixed(1) + '%' : '0%';
+    const blue = '#257de0';
+    const hb = (rows, total) => { const m = Math.max(1, ...rows.map((r) => r[1])); return rows.map((r) => ({ label: r[0], value: fmt(r[1]), tip: r[0] + ': ' + fmt(r[1]) + ' (' + pct(r[1], total) + ')',
+      bar: 'height:14px;border-radius:0 4px 4px 0;background:' + blue + ';width:' + (100 * r[1] / m) + '%' })); };
+    const cb = (rows, unit) => { const m = Math.max(1, ...rows.map((r) => r[1])); return rows.map((r) => ({ label: r[0], value: r[1] ? fmt(r[1]) : '', tip: r[0] + ': ' + fmt(r[1]) + ' ' + unit,
+      bar: 'width:100%;max-width:34px;border-radius:4px 4px 0 0;background:' + blue + ';height:' + (r[1] ? Math.max(2, 120 * r[1] / m) : 0) + 'px' })); };
+    const endsSum = A.ends.reduce((a, r) => a + r[1], 0), peak = A.ends.reduce((a, r) => r[1] > a[1] ? r : a, ['', 0]);
+    const scope = pop === 'now' ? 'Scholars in study' : 'All scholar records';
+    const lvName = { all: '', msc: 'MSc ', phd: 'PhD ', ug: 'undergraduate ' }[lv];
+    const stats = [
+      { label: pop === 'now' ? 'In study now' : 'Records', value: fmt(A.n), note: pop === 'now' ? 'of ' + fmt(ALL.n) + ' ' + lvName + 'records' : 'awards 2017–2026' },
+      { label: 'Female', value: pct(A.female, A.n), note: fmt(A.female) + ' scholars' },
+      { label: 'Host universities', value: fmt(A.unis), note: 'in ' + A.countries + ' countries' },
+      { label: 'Ending in 12 months', value: fmt(endsSum), note: 'of those in study' },
+      { label: 'Awarded, not started', value: fmt(ALL.status['Not started']), note: 'start date still ahead' },
+      { label: 'No course dates', value: fmt(ALL.status['No dates']), note: 'status cannot be tracked' }
+    ];
+    const pf = (defs, cur, key) => defs.map(([id, label]) => ({ label, pick: () => this.setState({ [key]: id }),
+      style: 'border:1px solid ' + (cur === id ? '#03787C' : '#C8C6C4') + ';background:' + (cur === id ? '#E6F3F3' : '#FFFFFF') + ';color:#201F1E;border-radius:16px;padding:6px 14px;font-size:13px;cursor:pointer;min-height:32px;font-weight:' + (cur === id ? '600' : '400') }));
+    const L3 = A.levels, tot = Math.max(1, A.n);
+    const seg = (c, v) => 'background:' + c + ';width:' + (100 * v / tot) + '%' + (v ? '' : ';display:none');
+    const D = AGG.dq;
+    const insights = {
+      popFilters: pf([['now', 'In study now'], ['all', 'All records']], pop, 'pop'),
+      levelFilters: pf([['all', 'All'], ['msc', 'MSc'], ['phd', 'PhD'], ['ug', 'Undergraduate']], lv, 'level'),
+      stats, scopeLabel: scope, scopeLower: scope.toLowerCase(),
+      countries: hb(A.countries_l, A.n), unis: hb(A.unis_l, A.n), fields: hb(A.fields, A.n),
+      zones: hb(A.zones.filter((r) => r[1] > 0), A.n), states: hb(A.states, A.n),
+      statusBars: hb([['In study', ALL.status.Active], ['Awarded, not started', ALL.status['Not started']], ['Completed', ALL.status.Completed], ['No course dates', ALL.status['No dates']]], ALL.n),
+      years: cb(A.years.filter((r) => pop === 'all' || r[1] > 0), 'scholars'), ends: cb(A.ends, 'scholarships ending'),
+      endsNote: endsSum ? fmt(endsSum) + ' ' + lvName + 'scholarships in study end by Nov 2027; the largest month is ' + peak[0].replace(' ', ' 20') + ' with ' + fmt(peak[1]) + '. Plan allowance cut-offs and final tuition checks around it.' : 'No scholarships in study end in the next 12 months.',
+      mix: { msc: pct(L3.msc, tot), phd: pct(L3.phd, tot), ug: pct(L3.ug, tot), f: pct(A.female, tot), m: pct(A.n - A.female, tot),
+        mscBar: seg('#257de0', L3.msc), phdBar: seg('#f47230', L3.phd), ugBar: seg('#00b894', L3.ug), fBar: seg('#6a4ce2', A.female), mBar: seg('#8a8886', A.n - A.female) },
+      dq: [
+        [D.noDates, 'records have no course start or end date, so expiry alerts and allowance cut-offs cannot be calculated'],
+        [D.noAward, 'records show the award letter as not approved, ' + fmt(D.activeNoAward) + ' of them for scholars in study'],
+        [D.noPof, 'records show the proof-of-funding letter as not approved'],
+        [D.noFee, 'records have no tuition fee amount; ' + fmt(D.oddFee) + ' more hold implausible values (under 1,000 or over 100,000)'],
+        [D.noField, 'records have no study field'],
+        [D.dupEmail, 'records share an email address with another record'],
+        [D.badId, 'records have a missing or non-standard PTDF ID (expected form such as 24MSC123 or 23PHD0190)']
+      ].map(([v, t]) => ({ value: fmt(v), text: t }))
+    };
+
+    // ---------- batch builder ----------
+    const DEMO6 = [{"id": "26MSC401", "name": "Amina Yusuf Garba", "uni": "University of Aberdeen", "course": 12, "dep": "2 Sept 2026", "start": "21 Sept 2026", "end": "20 Sept 2027", "months": 6, "sort": "00-01-01", "acct": "10000401", "swift": "BUKBGB22", "bank": "Barclays", "bankAddr": "1 Demo Plaza, Aberdeen AB10 1AA", "addr": "Flat 2, 10 Sample Road, Aberdeen AB24 3AA", "iban": "GB00DEMO00010110000401", "tranche": "1st", "processed": 6, "remaining": 6}, {"id": "26MSC402", "name": "Chukwuemeka Obi", "uni": "University of Leeds", "course": 12, "dep": "5 Sept 2026", "start": "28 Sept 2026", "end": "27 Sept 2027", "months": 6, "sort": "00-02-02", "acct": "10000402", "swift": "LOYDGB21", "bank": "Lloyds Bank", "bankAddr": "2 Demo Square, Leeds LS1 1AA", "addr": "14 Example Court, Leeds LS6 2AB", "iban": "GB00DEMO00020210000402", "tranche": "1st", "processed": 6, "remaining": 6}, {"id": "26MSC403", "name": "Halima Sani Bello", "uni": "University of Manchester", "course": 12, "dep": "3 Sept 2026", "start": "21 Sept 2026", "end": "20 Sept 2027", "months": 6, "sort": "00-03-03", "acct": "10000403", "swift": "HBUKGB4B", "bank": "HSBC", "bankAddr": "3 Demo Street, Manchester M1 1AA", "addr": "Room 8, 22 Sample Hall, Manchester M14 5AA", "iban": "GB00DEMO00030310000403", "tranche": "1st", "processed": 6, "remaining": 6}, {"id": "26MSC404", "name": "Oluwaseun Adebayo", "uni": "Robert Gordon University", "course": 12, "dep": "8 Sept 2026", "start": "28 Sept 2026", "end": "27 Sept 2027", "months": 6, "sort": "00-04-04", "acct": "10000404", "swift": "NWBKGB2L", "bank": "NatWest", "bankAddr": "4 Demo Road, Aberdeen AB11 1AA", "addr": "5 Example Lane, Aberdeen AB10 7AB", "iban": "GB00DEMO00040410000404", "tranche": "1st", "processed": 6, "remaining": 6}, {"id": "26MSC405", "name": "Ese Okoro", "uni": "University of Strathclyde", "course": 12, "dep": "1 Sept 2026", "start": "14 Sept 2026", "end": "13 Sept 2027", "months": 6, "sort": "00-05-05", "acct": "10000405", "swift": "ABBYGB2L", "bank": "Santander", "bankAddr": "5 Demo Way, Glasgow G1 1AA", "addr": "Flat 3/1, 9 Sample Street, Glasgow G4 0AA", "iban": "GB00DEMO00050510000405", "tranche": "1st", "processed": 6, "remaining": 6}, {"id": "26MSC406", "name": "Musa Ibrahim Danladi", "uni": "Cranfield University", "course": 12, "dep": "4 Sept 2026", "start": "28 Sept 2026", "end": "27 Sept 2027", "months": 6, "sort": "00-06-06", "acct": "10000406", "swift": "BUKBGB22", "bank": "Barclays", "bankAddr": "6 Demo Avenue, Bedford MK40 1AA", "addr": "Room 12, Sample House, Cranfield MK43 0AL", "iban": "GB00DEMO00060610000406", "tranche": "1st", "processed": 6, "remaining": 6}];
+    const FN = ['Adaeze','Bashir','Chinedu','Danjuma','Efe','Folake','Gambo','Hauwa','Ifeanyi','Jumoke','Kabiru','Lami','Mfon','Nneka','Obinna','Rukayya','Segun','Tamuno','Uche','Yetunde'];
+    const LN = ['Abdullahi','Bassey','Chukwu','Dauda','Eze','Fashola','Gana','Ibe','Jaja','Lawal','Nwachukwu','Ogbu','Salisu','Usman','Wike','Yakubu','Zubair'];
+    const UNIS = ['Heriot Watt University','University of Aberdeen','University of Salford','Coventry University','University of Birmingham','Newcastle University','University of Glasgow','University of Portsmouth'];
+    const BANKS = [['Barclays','BUKBGB22'],['Lloyds Bank','LOYDGB21'],['HSBC','HBUKGB4B'],['NatWest','NWBKGB2L'],['Santander','ABBYGB2L']];
+    const dir = {};
+    DEMO6.forEach((r) => { dir[r.id] = { ...r, prog: 'msc', sy: 2026 }; });
+    for (let i = 7; i <= 40; i++) {
+      const id = '26MSC4' + String(i).padStart(2, '0'), bk = BANKS.at(i % 5), sort = '00-' + String(i).padStart(2, '0') + '-' + String(i + 10);
+      dir[id] = { id, name: FN.at(i % 20) + ' ' + LN.at((i * 7) % 17), uni: UNIS.at(i % 8), course: 12, dep: (i % 9 + 1) + ' Sept 2026', start: '21 Sept 2026', end: '20 Sept 2027',
+        sort, acct: '1000' + String(400 + i).padStart(4, '0'), swift: bk[1], bank: bk[0], bankAddr: i + ' Demo Street, Glasgow G1 1AA', addr: 'Flat ' + i + ', Sample Court, Glasgow G4 0AA',
+        iban: 'GB00DEMO' + sort.replace(/-/g, '') + '1000' + String(400 + i).padStart(4, '0'), prog: 'msc', sy: 2026 };
+    }
+    reg.forEach((x) => { if (!dir[x[0]]) { const bk = BANKS.at(Number(x[0].slice(-3)) % 5);
+      dir[x[0]] = { id: x[0], name: x[1], uni: x[3], course: x[2].indexOf('PhD') === 0 ? 48 : 12, dep: '—', start: 'Sept ' + (2000 + Number(x[0].slice(0, 2))), end: x[4],
+        sort: '00-90-' + x[0].slice(-2), acct: '1000' + x[0].slice(-4), swift: bk[1], bank: bk[0], bankAddr: '1 Demo Road, Leeds LS1 1AA', addr: '2 Sample Street, Leeds LS2 9AA',
+        iban: 'GB00DEMO0090' + x[0].slice(-2) + '1000' + x[0].slice(-4), prog: x[2].indexOf('PhD') === 0 ? 'phd' : 'msc', sy: 2000 + Number(x[0].slice(0, 2)) }; } });
+    const flags = { '23PHD0377': 'Blocked: payment hold from open cases CS-0418 and CS-0423', '26MSC045': 'Already in MSc-Biannual-Batch-1 for this period' };
+    const nextNum = { msc: { initial: 4, biannual: 5 }, phd: { initial: 2, biannual: 11 }, ug: { initial: 1, biannual: 2 } };
+    const bp = st.bProg, bt = st.bType, PN = { msc: 'MSc', phd: 'PhD', ug: 'UG' }[bp], TN = bt === 'initial' ? 'Initial' : 'Biannual';
+    const bnum = nextNum[bp][bt] + st.made.filter((m) => m.prog === bp && m.type === bt).length;
+    const ord = (n) => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+    const money = (v) => v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const parseD = (t) => { const q = t.replace('Sept', 'Sep').split(' '); return new Date(Number(q[2]), ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(q[1]), Number(q[0])); };
+    const rowFor = (sc) => {
+      let months = 6, tranche = 1;
+      if (bt === 'biannual') {
+        tranche = (2027 - sc.sy) * 2;
+        const e = parseD(sc.end); if (e < new Date(2027, 5, 30)) months = Math.round(((e - new Date(2027, 0, 1)) / 864e5 + 1) / 30.4 * 10) / 10;
+      }
+      const final = months < 6, processed = final ? sc.course : Math.min(sc.course, (tranche - 1) * 6 + months);
+      return { ...sc, living: '460', accom: '862.5', monthly: '1322.5', months: String(months), total: money(1322.5 * months), amount: 1322.5 * months,
+        tranche: ord(tranche), processed: String(processed), remaining: final ? '0' : String(Math.max(0, sc.course - processed)), course: String(sc.course) };
+    };
+    const check = (id, list) => {
+      const sc = dir[id];
+      if (!sc) return 'No scholar with PTDF ID ' + id + ' in the Scholar Register';
+      if (sc.prog !== bp) return id + ' is a ' + (sc.prog === 'phd' ? 'PhD' : 'MSc') + ' scholar; this is ' + (bp === 'msc' ? 'an ' : 'a ') + PN + ' batch';
+      if (list.indexOf(id) > -1) return id + ' is already in this batch';
+      if (flags[id]) return id + ': ' + flags[id];
+      if (bt === 'initial' && sc.sy < 2026) return id + ' already received an initial allowance (award year ' + sc.sy + ')';
+      if (bt === 'biannual' && parseD(sc.end) < new Date(2027, 0, 1)) return id + ': award ends ' + sc.end + ', before this period';
+      if (list.length >= 30) return 'FULL';
+      return '';
+    };
+    const ok = (t) => 'margin-top:8px;font-size:13px;padding:8px 12px;border-radius:4px;background:#DFF6DD;color:#0B5A0B';
+    const bad = (t) => 'margin-top:8px;font-size:13px;padding:8px 12px;border-radius:4px;background:#FDE7E9;color:#A4262C';
+    const bRows = st.bIds.map((id, i) => ({ ...rowFor(dir[id]), sn: String(i + 1), remove: () => this.setState({ bIds: st.bIds.filter((x) => x !== id), bGen: false }) }));
+    const bTotal = bRows.reduce((a, r) => a + r.amount, 0);
+    const isSample = bp === 'msc' && bt === 'initial' && bnum === 4 && st.bIds.join() === DEMO6.map((r) => r.id).join();
+    const fileTitle = 'BENEFICIARY BANK DETAILS - ' + (bt === 'initial' ? 'INITIAL ALLOWANCE 2026' : 'BIANNUAL ALLOWANCE JAN-JUN 2027') + ' (BATCH ' + bnum + ') - ' + PN.toUpperCase();
+    const pillBtn = (on) => 'border:1px solid ' + (on ? '#03787C' : '#C8C6C4') + ';background:' + (on ? '#E6F3F3' : '#FFFFFF') + ';color:#201F1E;border-radius:16px;padding:6px 14px;font-size:13px;cursor:pointer;min-height:32px;font-weight:' + (on ? '600' : '400');
+    const addIds = () => {
+      const ids = st.bInput.toUpperCase().split(/[\s,;]+/).filter(Boolean); let list = st.bIds.slice(); const msgs = []; let added = 0;
+      let over = 0;
+      ids.forEach((id) => { const e = check(id, list); if (e === 'FULL') over++; else if (e) msgs.push({ text: e, style: bad() }); else { list.push(id); added++; } });
+      if (over) msgs.push({ text: 'Batch is full at 30 scholars. ' + over + ' more ID' + (over > 1 ? 's were' : ' was') + ' not added; start ' + PN + '-' + TN + '-Batch-' + (bnum + 1) + ' for the rest.', style: bad() });
+      if (added) msgs.unshift({ text: 'Added ' + added + ' scholar' + (added > 1 ? 's' : '') + '.', style: ok() });
+      this.setState({ bIds: list, bMsgs: msgs, bInput: '', bGen: false });
+    };
+    const builderVals = {
+      bShow: view === 'batches' && st.bOpen,
+      bProgs: [['msc', 'MSc'], ['phd', 'PhD'], ['ug', 'UG']].map(([id, label]) => ({ label, style: pillBtn(bp === id), pick: () => this.setState({ bProg: id, bIds: [], bMsgs: [], bGen: false }) })),
+      bTypes: [['initial', 'Initial'], ['biannual', 'Biannual']].map(([id, label]) => ({ label, style: pillBtn(bt === id), pick: () => this.setState({ bType: id, bIds: [], bMsgs: [], bGen: false }) })),
+      b: { name: PN + '-' + TN + '-Batch-' + bnum, num: bnum, period: bt === 'initial' ? 'Initial allowance · 2026 intake' : 'Jan–Jun 2027', input: st.bInput, msgs: st.bMsgs, rows: bRows,
+        count: bRows.length, total: money(bTotal), capBar: 'height:8px;width:' + (100 * bRows.length / 30) + '%;background:' + (bRows.length >= 30 ? '#A4262C' : '#03787C'),
+        generated: st.bGen, file: fileTitle, folder: bt === 'initial' ? 'Initial 2026' : 'Jan–Jun 2027',
+        fileNote: isSample ? 'Both files follow the F&A beneficiary bank details template: one row per scholar, totals at the foot, landscape for printing.'
+          : 'Demo: these links open the sample files for MSc-Initial-Batch-4. In the Hub, Power Automate fills the Excel template with exactly the scholars above and saves a PDF copy alongside it.' },
+      bSetInput: (e) => this.setState({ bInput: e.target.value }),
+      bKey: (e) => { if (e.key === 'Enter') addIds(); },
+      bAdd: addIds,
+      bClear: () => this.setState({ bIds: [], bMsgs: [], bGen: false }),
+      bClose: () => this.setState({ bOpen: false }),
+      bGenerate: () => { if (!st.bIds.length) { this.setState({ bMsgs: [{ text: 'Add at least one scholar first.', style: bad() }] }); return; } this.setState({ bGen: true, bMsgs: [] }); },
+      bSend: () => this.setState({ made: st.made.concat([{ prog: bp, type: bt, name: PN + '-' + TN + '-Batch-' + bnum, period: bt === 'initial' ? 'Initial · 2026 intake' : 'Jan–Jun 2027', n: bRows.length, total: '£' + money(bTotal).replace(/\.00$/, '') }]), bOpen: false, bGen: false, bIds: [], bMsgs: [] })
+    };
+    L.batches.r = st.made.slice().reverse().map((m) => [m.name, m.period, String(m.n), m.total, '0 / 0', 'Audit review · new', 'amber']).concat(L.batches.r);
+    const cur = L[view];
+    const rows = cur ? cur.r.map(([a,b,c,d,e,f,k]) => ({ a, b, c, d, e, f, pill: pill(k), canOpen: view === 'register', plain: view !== 'register',
+      open: () => this.setState({ view: 'file', fileId: a }) })) : [];
+    const s = reg.find((x) => x[0] === this.state.fileId) || reg[3];
+    const fl = { id: s[0], name: s[1], prog: s[2], uni: s[3], end: s[4], status: s[5], pill: pill(s[6]) };
+    const first = s[1].split(' ')[0];
+    const sy = 2000 + Number(s[0].slice(0, 2)), isPhd = s[0].indexOf('PHD') > -1, n4 = s[0].slice(-3).padStart(4, '0');
+    const fee = { '23PHD0412': 12400, '25MSC188': 26800, '25MSC231': 21600, '23PHD0377': 13750, '26MSC045': 14250, '26MSC102': 9800, '23PHD0290': 11900 }[s[0]] || 15000;
+    const gbp = (v) => '£' + Math.round(v).toLocaleString('en-GB');
+    const mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const ep = s[4].split(' '), endD = new Date(Number(ep[2]), mon.indexOf(ep[1]), Number(ep[0]));
+    const curInv = { '26MSC045': ['INV-2611', 'OSS verification', 'blue'], '26MSC102': ['INV-2604', 'Audit review', 'amber'], '23PHD0412': ['INV-2598', 'Returned · query', 'red'],
+      '25MSC231': ['INV-2590', 'F&A payment', 'blue'], '23PHD0290': ['INV-2571', 'Paid', 'green'], '23PHD0377': ['INV-2577', 'Audit review', 'amber'] }[s[0]];
+    const tuition = [];
+    const lastY = isPhd ? Math.min(2026, endD.getFullYear() - 1) : sy;
+    for (let y = sy; y <= lastY; y++) {
+      const sess = y + '/' + String((y + 1) % 100).padStart(2, '0');
+      if (y === 2026 && curInv) {
+        const paid = curInv[2] === 'green';
+        tuition.push({ session: sess, inv: curInv[0], uni: s[3], amount: gbp(fee), stage: curInv[1], pill: pill(curInv[2]), paid: paid ? '20 Nov 2026' : '—', pv: paid ? 'PV-88213' : '—', mandate: paid ? 'OSS/MND/2026/11/' + n4 : 'Not yet raised' });
+      } else {
+        tuition.push({ session: sess, inv: 'INV-' + String(y % 100) + n4.slice(1), uni: s[3], amount: gbp(fee), stage: 'Paid', pill: pill('green'), paid: '14 Nov ' + y, pv: 'PV-' + (80000 + (y - 2020) * 1500 + Number(n4) % 997), mandate: 'OSS/MND/' + y + '/11/' + n4 });
+      }
+    }
+    if (curInv && !tuition.some((t) => t.inv === curInv[0])) tuition.push({ session: isPhd ? '2026/27' : sy + '/' + String((sy + 1) % 100) + ' balance', inv: curInv[0], uni: s[3], amount: gbp(fee), stage: curInv[1], pill: pill(curInv[2]), paid: '—', pv: '—', mandate: 'Not yet raised' });
+    const allow = [], prog = isPhd ? 'PhD' : s[0].indexOf('UG') > -1 ? 'UG' : 'MSc', idn = Number(n4);
+    for (let y = sy; y <= 2027; y++) for (const h of [1, 2]) {
+      const pStart = new Date(y, h === 1 ? 0 : 6, 1);
+      if (pStart < new Date(sy, 6, 1) || pStart > endD || pStart > new Date(2027, 0, 1)) continue;
+      const first = allow.length === 0, bnum = first ? idn % 5 + 1 : idn % (isPhd ? 23 : 16) + 1;
+      const code = (h === 1 ? 0 : 200) + (isPhd ? 50 : 0) + (first ? 30 : 0) + bnum;
+      const period = (h === 1 ? 'Jan–Jun ' : 'Jul–Dec ') + y, batch = prog + '-' + (first ? 'Initial' : 'Biannual') + '-Batch-' + bnum;
+      if (y === 2027) {
+        const pro = endD < new Date(2027, 5, 30), held = s[0] === '23PHD0377';
+        const days = Math.round((endD - pStart) / 864e5) + 1;
+        allow.push({ period, batch, amount: held ? gbp(7935) : pro ? gbp(1322.5 * Math.round(days / 30.4 * 10) / 10) + ' (pro-rated)' : gbp(7935), status: held ? 'On hold · CS-0418, CS-0423' : 'Audit review', pill: pill(held ? 'red' : 'amber'), date: '—', pv: '—', mandate: 'Not yet raised' });
+      } else {
+        allow.push({ period, batch, amount: gbp(7935), status: 'Paid', pill: pill('green'), date: (h === 1 ? '6 Jan ' : '3 Jul ') + y,
+          pv: 'PV-' + (70000 + (y - 2020) * 700 + code), mandate: 'OSS/MND/' + y + '/' + (h === 1 ? '01' : '07') + '/' + String(code).padStart(4, '0') });
+      }
+    }
+    allow.reverse(); tuition.reverse();
+    const paidT = tuition.filter((t) => t.stage === 'Paid').length * fee, paidA = allow.filter((a) => a.status === 'Paid').length * 7935;
+    const pendingT = tuition.filter((t) => t.stage !== 'Paid').length, pendingA = allow.filter((a) => a.status !== 'Paid').length;
+    const fileTotals = [
+      { label: 'Tuition paid to date', value: gbp(paidT), note: tuition.filter((t) => t.stage === 'Paid').length + ' invoices' },
+      { label: 'Tuition in process', value: String(pendingT), note: pendingT ? 'invoice awaiting payment' : 'nothing outstanding' },
+      { label: 'Allowances paid to date', value: gbp(paidA), note: allow.filter((a) => a.status === 'Paid').length + ' six-month payments' },
+      { label: 'Next allowance', value: pendingA ? allow[0].period : 'None due', note: pendingA ? allow[0].status : 'award ends before next period' }
+    ];
+
+    const mailAisha = [
+      ['In', 'Re: Change of name on scholarship record', first + ' → oss-scholars@', '22 Nov 2026', '1 PDF'],
+      ['Out', 'Jan–Jun 2027 allowance on hold pending bank update', 'A. Ogunleye → ' + first, '20 Nov 2026', '—'],
+      ['In', 'Marriage certificate and new bank details', first + ' → A. Ogunleye', '18 Nov 2026', '2 PDF'],
+      ['Out', 'Payment confirmation · Jul–Dec 2026 allowance', 'F&A desk → ' + first, '3 Jul 2026', '1 PDF'],
+      ['Out', 'Reminder: upload renewed visa before 31 May', 'OSS → ' + first, '2 May 2026', '—']
+    ];
+    const mailOther = [
+      ['Out', 'Jan–Jun 2027 allowance: confirm enrolment by 5 Dec', 'OSS → ' + first, '14 Nov 2026', '—'],
+      ['In', 'Enrolment letter for 2026/27', first + ' → oss-scholars@', '10 Oct 2026', '1 PDF'],
+      ['Out', 'Payment confirmation · Jul–Dec 2026 allowance', 'F&A desk → ' + first, '3 Jul 2026', '1 PDF'],
+      ['In', 'Query on tuition invoice', first + ' → K. Danjuma', '12 Jun 2026', '1 PDF']
+    ];
+    const mailNew = nc.filter((c) => c.sid === s[0]).reverse().map((c) => ['Out', c.subject, c.from.split('@')[0] + '@ → ' + first + ' (automated)', '25 Nov 2026', '—']);
+    const mail = mailNew.concat(s[0] === '23PHD0377' ? mailAisha : mailOther).map(([dir, subject, who, date, att]) => ({ dir, subject, who, date, att, pill: pill(dir === 'In' ? 'blue' : 'grey') }));
+    const folders = [['Correspondence', 38], ['Visa and immigration', 6], ['Academic records', 14], ['Finance and payments', 21], ['Cases', 3]].map(([name, count]) => ({ name, count }));
+    return {
+      ...insights,
+      nav, roles, tasks, kpis, expiring, rows,
+      roleName: roleDefs.find((r) => r[0] === role)[1],
+      isHome: view === 'home', isList: !!cur, isFile: view === 'file', f: fl, mail, folders, tuition, allow, fileTotals,
+      ...builderVals,
+      newLabel: view === 'cases' ? '+ New case' : view === 'batches' ? '+ New batch' : '+ New',
+      newItem: () => { if (view === 'cases') this.setState({ showForm: true, sent: null }); if (view === 'batches') this.setState({ bOpen: true }); },
+      showForm: view === 'cases' && st.showForm, form: st.form, preview,
+      hasSent: view === 'cases' && !!st.sent, sent: st.sent || preview,
+      scholarOpts: reg.map((x) => ({ id: x[0], label: x[1] + ' · ' + x[2] })),
+      typeOpts: Object.keys(T).map((k) => ({ id: k, label: T[k][0] })),
+      setScholar: (e) => this.setState({ form: { ...st.form, scholar: e.target.value } }),
+      setType: (e) => this.setState({ form: { ...st.form, type: e.target.value } }),
+      toggleHold: (e) => this.setState({ form: { ...st.form, hold: e.target.checked } }),
+      closeForm: () => this.setState({ showForm: false }),
+      submitCase: () => { const c = draft(st.form); this.setState({ newCases: nc.concat([c]), sent: c, showForm: false }); },
+      listTitle: cur ? cur.t : '', listNote: cur ? cur.n : '', listFoot: cur ? cur.f : '', cols: cur ? cur.cols : [],
+      goRegister: () => this.setState({ view: 'register' })
+    };
+  }
+}
+</script>
+</body>
+</html>
